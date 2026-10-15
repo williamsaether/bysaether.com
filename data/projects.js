@@ -154,7 +154,7 @@ const projects = [
     "websiteLink": "https://recigrab.bysaether.com",
     "appStore": {
       "apple": "https://apps.apple.com/app/recigrab/id6756504828",
-      "google": ""
+      "google": "https://play.google.com/store/apps/details?id=com.williamsaether.recigrab"
     },
     "details": {
       "overview": "ReciGrab is built for people who save recipes from Instagram, but want a clean and practical cooking experience. The app extracts ingredients and instructions using AI, then presents them in a structured, distraction-free format designed for real-world cooking and meal prep.",
