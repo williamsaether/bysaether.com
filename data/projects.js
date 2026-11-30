@@ -238,6 +238,10 @@ const projects = [
     "squareLogoURL": "/images/ferne/logo-1024.png",
     "showURL": "/images/ferne/overview.webp",
     "websiteLink": "https://ferne.bysaether.com",
+    "appStore": {
+      "apple": "https://apps.apple.com/app/ferne/id6839841784",
+      "google": "https://play.google.com/store/apps/details?id=com.bysaether.ferne"
+    },
     "details": {
       "overview": "Ferne turns saved travel reels into a personal map. Share a post from Instagram, TikTok or Facebook, and Ferne finds the places in it and puts them on your own globe, grouped by country, with the cover of the post you saved them from.",
       "features": [
