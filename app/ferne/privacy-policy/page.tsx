@@ -54,9 +54,9 @@ export default function PrivacyPolicy() {
             Ferne tells you this the first time, before anything is sent, and sends nothing if you choose Not now.
           </li>
           <li>
-            Our server keeps the link and the places found for 30 days, shared across users, so the same post
-            isn&apos;t processed twice. This is not linked to your device. Results from hints and fixes aren&apos;t
-            kept.
+            Our server keeps the link and the places found, shared across users, so the same post isn&apos;t
+            processed twice. They&apos;re kept for as long as they&apos;re useful, and aren&apos;t linked to your
+            device or to you. Results from hints and fixes aren&apos;t kept.
           </li>
           <li>Legal basis: contract. It&apos;s what you asked Ferne to do.</li>
         </ul>
