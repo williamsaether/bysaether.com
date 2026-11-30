@@ -47,6 +47,13 @@ export default function PrivacyPolicy() {
             sent too. Frames from a screen recording are deleted as soon as the answer comes back.
           </li>
           <li>
+            When you ask Ferne about a place in Add, or to fix a place you saved, what you type is sent the same way,
+            together with the place&apos;s name and the post it came from, if it has one.
+          </li>
+          <li>
+            Ferne tells you this the first time, before anything is sent, and sends nothing if you choose Not now.
+          </li>
+          <li>
             Our server keeps the link and the places found for 30 days, shared across users, so the same post
             isn&apos;t processed twice. This is not linked to your device. Results from hints and fixes aren&apos;t
             kept.
