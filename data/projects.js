@@ -221,6 +221,44 @@ const projects = [
       "/images/oneset/screenshots/lock-screen.webp",
     ]
   },
+  {
+    "id": "ferne",
+    "categories": ["App"],
+    "name": "Ferne",
+    "short": "Someday Places",
+    "description": "A calm globe of the places you want to see someday, saved from the travel reels you love.",
+    "techStack": [
+      "React Native",
+      "Expo",
+      "SQLite",
+      "MapLibre",
+      "RevenueCat"
+    ],
+    "logoURL": "/images/ferne/logo-1024.png",
+    "squareLogoURL": "/images/ferne/logo-1024.png",
+    "showURL": "/images/ferne/overview.webp",
+    "websiteLink": "https://ferne.bysaether.com",
+    "details": {
+      "overview": "Ferne turns saved travel reels into a personal map. Share a post from Instagram, TikTok or Facebook, and Ferne finds the places in it and puts them on your own globe, grouped by country, with the cover of the post you saved them from.",
+      "features": [
+        "Share a reel or paste a link, and Ferne finds the places in it.",
+        "A drawn globe that zooms from the whole world down to the streets.",
+        "Every place keeps the post it came from, with notes and links to Apple Maps and Google Maps.",
+        "Mark places and countries as been.",
+        "Share a list as text, or as a file for Google My Maps.",
+        "No account: places are stored on the phone."
+      ],
+      "goals": "Ferne is for the someday trips, not this weekend. The goal is to keep the places people save from social media in one calm place, so they are there when it is time to plan."
+    },
+    "screenshots": [
+      "/images/ferne/screenshots/globe.webp",
+      "/images/ferne/screenshots/review.webp",
+      "/images/ferne/screenshots/place.webp",
+      "/images/ferne/screenshots/places.webp",
+      "/images/ferne/screenshots/oia.webp",
+      "/images/ferne/screenshots/countries.webp",
+    ]
+  },
 ]
 
 export default projects;

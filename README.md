@@ -27,6 +27,7 @@ BySaether.com is the portfolio and product hub for BySaether — showcasing proj
   - `contact.bysaether.com` → `app/contact/page.tsx`
   - `codecore.bysaether.com` → `app/codecore` (home, privacy policy, manage data)
   - `codegrab.bysaether.com` → `app/codegrab/privacy-policy`
+  - `ferne.bysaether.com` → `app/ferne` (home, privacy policy, terms of service)
   - Implemented in `proxy.ts` using Next.js Proxy
 - Image optimization with Next/Image
 - Vercel Analytics integration

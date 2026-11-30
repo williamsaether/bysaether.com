@@ -39,6 +39,10 @@
   border: 1px solid #facfd9;
 }
 
+.logoContainer img.ferne {
+  border: 1px solid #d3e4ec;
+}
+
 .logoContainer img.codecore {
   padding: .4em;
   border: 1px solid #28b3e829;

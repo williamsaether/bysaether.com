@@ -67,6 +67,15 @@ export function proxy(req: NextRequest) {
     return redirectHome(url, false);
   }
 
+  if (subdomain === 'ferne') {
+    if (['/', '/privacy-policy', '/terms-of-service'].includes(url.pathname)) {
+      url.pathname = `/ferne${url.pathname}`;
+      return NextResponse.rewrite(url);
+    }
+
+    return redirectHome(url, false);
+  }
+
   return NextResponse.next();
 }
 

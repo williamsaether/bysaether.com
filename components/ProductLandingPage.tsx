@@ -41,7 +41,7 @@ type ProductLandingPageProps = {
   description: string;
   heroImage: string;
   logo: string;
-  logoVariant: "oneset" | "recigrab" | "codecore";
+  logoVariant: "oneset" | "recigrab" | "codecore" | "ferne";
   views: ProductView[];
   legalLinks: ProductLegalLink[];
 };
