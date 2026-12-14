@@ -15,7 +15,7 @@ export default function TermsOfService() {
       <header className={styles.header}>
         <span id={"intersector"} />
         <h1>Terms of Service</h1>
-        <p className={styles.date}>Updated November 2026</p>
+        <p className={styles.date}>Updated December 2026</p>
         <p>
           These Terms apply when you use Ferne, the app for saving places you want to visit. By using Ferne, you agree
           to these Terms.
@@ -39,6 +39,11 @@ export default function TermsOfService() {
           Ferne lets you save places on a map on your phone. You can add them by hand, or share a post or link from
           Instagram, TikTok, Facebook or another site, and Ferne finds the places in it. Your places, notes and covers
           are stored on your phone. You don&apos;t need an account.
+        </p>
+        <p>
+          You can also make lists to share with friends. Those need you to sign in with Apple, and are stored on our
+          server so everyone on the list can see and add to them. Anyone with a list&apos;s invite link can see its
+          name, its places and who made it, and can join it. You can turn the link off at any time.
         </p>
 
         <h3>3. Imports Rely on Other Services</h3>
@@ -114,9 +119,11 @@ export default function TermsOfService() {
           <li>try to get around the import limits, for example by faking devices;</li>
           <li>send automated or bulk requests to our servers;</li>
           <li>reverse engineer the app or our servers, or interfere with them, except where the law allows it;</li>
+          <li>put illegal, hateful or harassing content in a shared list or your name;</li>
           <li>use Ferne for anything illegal.</li>
         </ul>
-        <p>If you do, we may block your device from our servers. Everything on your phone keeps working.</p>
+        <p>If you do, we may block your device from our servers, or remove a shared list or your account. Everything on your
+          phone keeps working. To report a shared list, email {supportEmail}.</p>
 
         <h3>9. Liability</h3>
         <p>

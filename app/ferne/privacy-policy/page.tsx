@@ -15,11 +15,12 @@ export default function PrivacyPolicy() {
       <header className={styles.header}>
         <span id={"intersector"} />
         <h1>Privacy Policy</h1>
-        <p className={styles.date}>Updated November 2026</p>
+        <p className={styles.date}>Updated December 2026</p>
         <p>
-          Ferne keeps your places on your phone. There&apos;s no account, no ads, no analytics and no tracking. When
-          you import a post, we send that post&apos;s text and pictures to our server to find the places in it. This
-          policy explains that, and the few other things Ferne sends over the internet.
+          Ferne keeps your places on your phone. There are no ads, no analytics and no tracking, and you only need an
+          account if you share a list with friends. When you import a post, we send that post&apos;s text and pictures
+          to our server to find the places in it. This policy explains that, and the few other things Ferne sends over
+          the internet.
         </p>
       </header>
       <main className={styles.main}>
@@ -30,8 +31,8 @@ export default function PrivacyPolicy() {
 
         <h3>2. What Stays on Your Phone</h3>
         <p>
-          Your places, notes, lists, &quot;been&quot; marks, covers and thumbnails are stored only on your phone. We
-          can&apos;t see them. If you make a backup or export a list, it&apos;s a file you save or share yourself.
+          Your places, notes, &quot;been&quot; marks, covers and thumbnails are stored only on your phone. We
+          can&apos;t see them. The exception is a place you put on a list shared with friends (see section 3). If you make a backup or export a list, it&apos;s a file you save or share yourself.
           Deleting Ferne deletes this data.
         </p>
 
@@ -57,6 +58,29 @@ export default function PrivacyPolicy() {
             Our server keeps the link and the places found, shared across users, so the same post isn&apos;t
             processed twice. They&apos;re kept for as long as they&apos;re useful, and aren&apos;t linked to your
             device or to you. Results from hints and fixes aren&apos;t kept.
+          </li>
+          <li>Legal basis: contract. It&apos;s what you asked Ferne to do.</li>
+        </ul>
+        <h4><strong>Lists you share with friends</strong></h4>
+        <ul>
+          <li>
+            Making or joining a shared list needs Sign in with Apple. We store the ID Apple gives us for you, and the
+            name you choose to show. We don&apos;t ask for your email address.
+          </li>
+          <li>
+            On our server we store each shared list&apos;s name, who is on it, and for each place its name, town,
+            country, category, position on the map, the link to the post it came from, and who added it. Your notes,
+            &quot;been&quot; marks and pictures are never shared.
+          </li>
+          <li>
+            People on a list see all of this. Anyone with the invite link can see the list&apos;s name, its
+            places with their post links, how many people are on it, and the name of the person who made it. The person
+            who made the list can turn the link off.
+          </li>
+          <li>
+            It&apos;s kept until you remove it. Choose Delete account in Ferne&apos;s settings to delete your name and
+            sign-in and leave every list. Lists you made pass to the next person on them, or are deleted if you were
+            the only one. Places you added to other people&apos;s lists stay there without your name.
           </li>
           <li>Legal basis: contract. It&apos;s what you asked Ferne to do.</li>
         </ul>
@@ -121,10 +145,10 @@ export default function PrivacyPolicy() {
         <h3>5. Who Processes Data for Us</h3>
         <ul>
           <li><strong>OpenAI:</strong> reads imported posts to find places. Under OpenAI&apos;s API terms, this data isn&apos;t used to train its models.</li>
-          <li><strong>Vercel, Supabase and Upstash:</strong> host our server, its database and the import counters and cache.</li>
+          <li><strong>Vercel, Supabase and Upstash:</strong> host our server, its database (with shared lists) and the import counters and cache.</li>
           <li><strong>Sentry:</strong> error reports from our server.</li>
           <li><strong>RevenueCat:</strong> manages Ferne Pro purchases.</li>
-          <li><strong>Apple and Google:</strong> App Attest, Play Integrity, app stores and payments.</li>
+          <li><strong>Apple and Google:</strong> Sign in with Apple, App Attest, Play Integrity, app stores and payments.</li>
         </ul>
         <p>
           Some of these providers are in the USA. When data goes outside the EEA, it&apos;s covered by the EU-US Data
@@ -137,7 +161,8 @@ export default function PrivacyPolicy() {
           receive it in a portable format. Email {supportEmail} and we&apos;ll reply within a month.
         </p>
         <p>
-          Because there&apos;s no account, we usually can&apos;t tell which device ID is yours, and most of what we
+          If you share lists, you can change your name and delete your account in Ferne&apos;s settings. The rest of
+          Ferne has no account, so we usually can&apos;t tell which device ID is yours, and most of what we
           hold isn&apos;t linked to you at all. To start fresh, delete Ferne. On iPhone, the device ID is stored in the
           keychain and can survive a reinstall. Tell us and we&apos;ll delete it.
         </p>

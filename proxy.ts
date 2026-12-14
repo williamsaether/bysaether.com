@@ -68,7 +68,10 @@ export function proxy(req: NextRequest) {
   }
 
   if (subdomain === 'ferne') {
-    if (['/', '/privacy-policy', '/terms-of-service'].includes(url.pathname)) {
+    if (url.pathname === '/.well-known/apple-app-site-association') return NextResponse.next();
+
+    // /l/<token>: invites to shared lists.
+    if (['/', '/privacy-policy', '/terms-of-service'].includes(url.pathname) || /^\/l\/[\w-]+$/.test(url.pathname)) {
       url.pathname = `/ferne${url.pathname}`;
       return NextResponse.rewrite(url);
     }

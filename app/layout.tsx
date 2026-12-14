@@ -4,7 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import {ThemeProvider} from "@/context/ThemeContext";
-import { Analytics } from '@vercel/analytics/next';
+import SiteAnalytics from "@/components/SiteAnalytics";
 import React from "react";
 
 const geistSans = Geist({
@@ -38,7 +38,7 @@ export default function RootLayout({children}: Readonly<{children: React.ReactNo
           <Header/>
           {children}
           <Footer/>
-          <Analytics/>
+          <SiteAnalytics/>
         </body>
       </html>
     </ThemeProvider>
