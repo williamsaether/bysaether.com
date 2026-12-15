@@ -13,67 +13,51 @@ export default function ManageData() {
       <header className={styles.header}>
         <span id={"intersector"} />
         <h1>Manage Your Data</h1>
-        <p className={styles.date}>Updated June 2026</p>
-        <p>
-          This page explains how to manage data stored on your device and how to request deletion of limited
-          backend data used to operate ReciGrab.
-        </p>
+        <p className={styles.date}>Updated 15 December 2026</p>
+        <p>Your saved recipes and your purchase history are managed separately.</p>
       </header>
       <main className={styles.main}>
-        <h3>1. Local Data on Your Device</h3>
-        <p>ReciGrab stores recipes locally on your device, including imported content, edits, and cached images.</p>
-        <p>You can remove local data at any time:</p>
+        <h3>Remove data from your device</h3>
         <ul>
-          <li>Delete individual recipes from your recipe list.</li>
-          <li>Use in-app controls in <strong>Settings → Handle data</strong> to clear local app data.</li>
-          <li>Uninstall ReciGrab to remove local app data from your device.</li>
+          <li>Keep a copy of recipes you want to save before deleting anything. Deletion is permanent.</li>
+          <li>Delete individual recipes in the app. For the whole library, go to Settings → Handle data →
+            Delete all data. This removes recipes, authors and categories. Reset preferences is separate.</li>
+          <li>Check for pending drafts and shared items separately. To remove local app storage, delete
+            the app rather than offloading it. Check backups and exported files separately.</li>
         </ul>
-
-        <h3>2. Ad Consent</h3>
-        <p>You can update ad consent at any time:</p>
-        <ol>
-          <li><strong>Open ReciGrab.</strong></li>
-          <li><strong>Go to Settings.</strong></li>
-          <li><strong>Tap "Ad consent" to change your preference.</strong></li>
-        </ol>
-        <p>If you opt out of personalized ads, non-personalized ads are shown instead.</p>
-
-        <h3>3. Backend Data (Device-Based)</h3>
+        <h3>Control AI processing</h3>
         <p>
-          ReciGrab uses limited backend data to run the service. This may include device_id, usage events, subscription
-          status, cached metadata used for link previews and service reliability, and technical diagnostics/analytics
-          events through tools such as Sentry.
+          In version 3, turn off Settings → AI Conversion → Share with OpenAI to prevent new AI requests.
+          Incoming shares stay in the draft inbox until you allow processing. You can still enter recipes
+          manually. This setting does not delete previous results.
+        </p>
+        <h3>Request access or deletion</h3>
+        <p>
+          Email <a href={`mailto:${supportEmail}?subject=ReciGrab%20data%20request`}>{supportEmail}</a>
+          {" "}with the subject “ReciGrab data request”. Tell us what you want to do and whether you use
+          iOS or Android. If possible, contact us before removing the app so we can help identify your
+          records. Never send passwords, payment details or security codes.
         </p>
         <p>
-          Your full recipe library is not stored as a permanent backend account library. ReciGrab does not require user
-          accounts.
+          There is no ReciGrab account to close. We may need more information to verify a request and locate
+          device-based records. Removing local data does not erase server usage, purchase or diagnostic
+          records. Some records may need to be retained for legal reasons. For a cached public post, include
+          the public URL so we can locate it.
         </p>
-
-        <h3>4. Request Backend Data Deletion</h3>
+        <h3>Stop a subscription</h3>
         <p>
-          To request deletion of backend data associated with your device, email us at <strong>{supportEmail}</strong>{" "}
-          with the subject <strong>ReciGrab Data Deletion Request</strong>.
-        </p>
-        <p>
-          Include any app/device identifiers you can access in the app to help us locate records. We may request
-          limited confirmation details to prevent unauthorized deletion requests.
+          Deleting data or uninstalling ReciGrab does not stop renewal. Cancel through
+          {" "}<a href="https://support.apple.com/en-us/118428">Apple</a> or
+          {" "}<a href="https://support.google.com/googleplay/answer/7018481">Google Play</a>.
+          Restoring purchases restores eligible Pro access only.
         </p>
 
-        <h3>5. Need Help?</h3>
-        <p>{businessName}</p>
-        <p>Org.nr: {orgNumber}</p>
-        <p>Address: {businessAddress}</p>
-        <p>Contact: {supportEmail}</p>
-        <p>
-          <a href={"/recigrab/privacy-policy"} rel="noopener noreferrer">
-            Privacy Policy
-          </a>
-        </p>
-        <p>
-          <a href={"/recigrab/terms-of-service"} rel="noopener noreferrer">
-            Terms of Service
-          </a>
-        </p>
+        <h3>Contact</h3>
+        <p>{businessName} · Org.nr. {orgNumber}</p>
+        <p>{businessAddress}</p>
+        <p><a href={`mailto:${supportEmail}`}>{supportEmail}</a></p>
+        <p><a href="https://recigrab.bysaether.com/privacy-policy">Privacy Policy</a></p>
+        <p><a href="https://recigrab.bysaether.com/terms-of-service">Terms of Use</a></p>
       </main>
     </div>
   );

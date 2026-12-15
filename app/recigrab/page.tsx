@@ -12,7 +12,7 @@ const views: ProductView[] = [
     features: [
       {
         title: "Import from Instagram",
-        description: "Save recipes directly from social media with a single tap.",
+        description: "Share a public link, review the recipe and save it to your library.",
         icon: IoSparkles,
       },
       {
@@ -43,12 +43,12 @@ const views: ProductView[] = [
   {
     id: "cooking",
     label: "Cooking Mode",
-    title: "Cook without touching your phone.",
+    title: "Follow each step as you cook.",
     screenshotUrl: "/images/recigrab/screenshots/cooking-mode-b.webp",
     features: [
       {
-        title: "Hands-free friendly",
-        description: "Designed to minimize interaction while cooking.",
+        title: "Built-in timers",
+        description: "Start a timer and check off each step as you go.",
         icon: IoFastFood,
       },
     ],
@@ -68,9 +68,9 @@ export default function ReciGrab() {
       logoVariant="recigrab"
       views={views}
       legalLinks={[
-        {href: "/recigrab/privacy-policy", label: "Privacy Policy"},
-        {href: "/recigrab/terms-of-service", label: "Terms of Service"},
-        {href: "/recigrab/manage-data", label: "Manage Data"},
+        {href: "https://recigrab.bysaether.com/privacy-policy", label: "Privacy Policy"},
+        {href: "https://recigrab.bysaether.com/terms-of-service", label: "Terms of Use"},
+        {href: "https://recigrab.bysaether.com/manage-data", label: "Manage Data"},
       ]}
     />
   );

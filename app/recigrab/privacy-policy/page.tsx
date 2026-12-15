@@ -13,113 +13,90 @@ export default function PrivacyPolicy() {
       <header className={styles.header}>
         <span id={"intersector"} />
         <h1>Privacy Policy</h1>
-        <p className={styles.date}>Updated March 2026</p>
-        <p>
-          This policy explains what stays on your device, what is processed through our backend, and what limited data
-          is stored to operate ReciGrab.
-        </p>
+        <p className={styles.date}>Updated 15 December 2026</p>
+        <p>Your recipe library lives on your device. You can use ReciGrab without creating an account.</p>
       </header>
       <main className={styles.main}>
-        <h3>1. Overview</h3>
+        <h3>What stays on your device</h3>
         <p>
-          ReciGrab is a local-first recipe app. No account is required to use the app. We do not build a personal
-          identity profile about you.
+          {businessName} is the data controller for ReciGrab. The app stores saved recipes, drafts, queued shares,
+          links, photos, categories, preferences, timers and cooking progress locally. Your device settings may
+          include this data in backups. We do not maintain a cloud copy of your library.
         </p>
         <p>
-          Recipe links and content come from links you provide (for example Instagram, TikTok, and websites). You are
-          responsible for your use of those platforms and their terms.
+          Camera and photo access let you choose material to scan. Text recognition runs on the device, including
+          on supported multi-image posts. You can turn off camera, photo and notification permissions in system
+          settings. Manual entry remains available.
         </p>
-
-        <h3>2. Data Stored on Your Device</h3>
-        <p>
-          Recipes, imported links, extracted text, edits, preferences, and cached images are stored locally in the
-          app&apos;s SQLite database and local storage on your device.
-        </p>
-
-        <h3>3. Backend Processing</h3>
-        <p>
-          Some features use our backend at <strong>api.bysaether.com</strong>. When you trigger AI conversion,
-          relevant text is sent to <strong>/v2/convert</strong>, where it is processed using OpenAI to return a
-          structured recipe. The backend may also fetch source metadata (for example thumbnails) needed to display
-          imported links.
-        </p>
-
-        <h3>4. Backend Data We Store</h3>
-        <p>To operate and improve the service, we store limited device-based backend data, including:</p>
+        <h3>What leaves your device</h3>
         <ul>
-          <li><strong>device_id</strong> (device-based identifier not directly tied to your real identity)</li>
-          <li>usage events</li>
-          <li>subscription status</li>
-          <li>cached metadata needed for link previews and service performance</li>
+          <li><strong>Links and previews.</strong> Your device or our service at api.bysaether.com may contact the
+            source site and media hosts to retrieve or refresh a post. They can receive the requested URL and
+            network information such as an IP address. Our service can reuse the URL, title, caption, author
+            name and image link for other people importing the same post. Use public links only.</li>
+          <li><strong>AI features.</strong> To turn text into a recipe, fix it or translate it, the app sends
+            relevant text to our service. This can include text read from images, your recipe, instructions,
+            categories, language and unit preferences. In version 3, we ask for permission before sharing recipe content with OpenAI.
+            Once allowed, incoming shares can be processed automatically. You can turn off future sharing
+            in Settings → AI Conversion → Share with OpenAI. A matching request
+            may reuse a cached result. Processing can happen before you save a draft. Avoid including personal
+            or sensitive information.</li>
+          <li><strong>Access and limits.</strong> We use device and app identifiers, security checks from Apple
+            or Google, IP addresses, recipe and operation identifiers, input hashes, times, usage counts and
+            request outcomes to verify requests, prevent abuse and avoid counting retries twice.</li>
+          <li><strong>Purchases.</strong> Apple or Google processes payments. RevenueCat uses an app user ID,
+            product and transaction details and purchase status to verify and restore Pro. Our service checks
+            that status to apply your plan. We do not receive your payment card number.</li>
+          <li><strong>Reliability and support.</strong> Sentry and Expo Insights help us diagnose problems using
+            app and device details, events, logs and crash information. If you contact us, we receive the
+            details you send, including your email address when you email us.</li>
         </ul>
-
-        <h3>5. Third-Party Services</h3>
-        <h4><strong>OpenAI</strong></h4>
-        <ul>
-          <li>Used through our backend for user-triggered AI conversion requests.</li>
-          <li>Receives content needed to generate structured recipe output.</li>
-        </ul>
-        <h4><strong>RevenueCat</strong></h4>
-        <ul>
-          <li>Used to validate and manage subscription status.</li>
-        </ul>
-        <h4><strong>Google AdMob</strong></h4>
-        <ul>
-          <li>Used to serve and measure ads for free users.</li>
-          <li>May collect advertising and device data according to Google&apos;s policies.</li>
-        </ul>
-        <h4><strong>Expo Insights</strong></h4>
-        <ul>
-          <li>Used for app performance and stability diagnostics.</li>
-        </ul>
-        <h4><strong>Sentry</strong></h4>
-        <ul>
-          <li>Used for error monitoring, crash diagnostics, and app analytics.</li>
-          <li>May receive technical device and app event data needed to diagnose issues.</li>
-        </ul>
-
-        <h3>6. Social Platform Content</h3>
+        <h3>Advertising and earlier versions</h3>
         <p>
-          ReciGrab does not claim ownership of content from Instagram, TikTok, or other source platforms. We do not
-          permanently store platform content on the backend as your personal recipe library. Imported recipe data is
-          saved primarily on your device.
+          ReciGrab 3 has no ads. Earlier versions may use Google AdMob to serve and measure ads, including
+          device and advertising identifiers subject to your consent and settings. Where available, use
+          Settings → Ad consent in those versions or change tracking permissions in system settings.
         </p>
-
-        <h3>7. Your Choices and Controls</h3>
-        <ul>
-          <li>Manage ad consent in <strong>Settings → Ad consent</strong> and in iOS tracking settings when available.</li>
-          <li>Opting out of personalized ads switches to non-personalized ads.</li>
-          <li>Delete local recipes and cached data in app settings or by uninstalling the app.</li>
-          <li>See <a href={"/recigrab/manage-data"} rel="noopener noreferrer">Manage Your Data</a> for deletion steps.</li>
-        </ul>
-
-        <h3>8. Children&apos;s Privacy</h3>
+        <h3>Why we process data and how long we keep it</h3>
         <p>
-          ReciGrab is intended for users 13+ and is not directed to children.
-        </p>
-
-        <h3>9. Changes to This Policy</h3>
-        <p>
-          We may update this policy to reflect app changes, provider changes, or legal requirements. Continued use
-          after updates means you accept the revised policy.
-        </p>
-
-        <h3>10. Contact Us</h3>
-        <p>If you have questions about this Privacy Policy, contact us at:</p>
-        <p>{businessName}</p>
-        <p>Org.nr: {orgNumber}</p>
-        <p>Address: {businessAddress}</p>
-        <p>Contact: {supportEmail}</p>
-        <p>
-          <a href={"/recigrab/manage-data"} rel="noopener noreferrer">
-            Manage Data / Deletion Instructions
-          </a>
+          We process requests and purchases to provide the features you choose under our agreement with you.
+          We rely on our legitimate interests in securing the service, measuring operating costs and fixing
+          errors, and on legal obligations for required records. Where consent is required, you can withdraw
+          it at any time without affecting earlier lawful processing.
         </p>
         <p>
-          <a href={"/recigrab/terms-of-service"} rel="noopener noreferrer">
-            Terms of Service
-          </a>
+          Local data remains until you remove it or the app clears temporary files. Our cleanup process targets
+          cached AI conversion results older than 30 days. This is separate from source previews, which we
+          retain while useful for repeat imports and refresh as sources change. We keep device and usage
+          records while needed to enforce starter and per-recipe limits, resolve retries and investigate abuse.
+          We retain purchase records for access, disputes and statutory obligations, and diagnostics and support
+          messages for troubleshooting and follow-up.
         </p>
+        <h3>Providers and international transfers</h3>
+        <p>
+          Our hosting, database and cache providers, including Supabase, process service data for us.
+          Providers may process data outside the European Economic Area, including in the United States.
+          Transfers subject to EEA rules require an adequacy decision or another valid transfer mechanism,
+          such as standard contractual clauses. Contact us for details of applicable safeguards or a copy.
+        </p>
+        <h3>Your rights</h3>
+        <p>
+          You can ask for access, correction, deletion, restriction or a portable copy of your data, and
+          object to processing based on legitimate interests. These rights depend on the circumstances.
+          See <a href="https://recigrab.bysaether.com/manage-data">Manage Your Data</a> for instructions.
+          You can complain to <a href="https://www.datatilsynet.no/en/">Datatilsynet</a> in Norway
+          or to your local data protection authority.
+        </p>
+        <p>
+          ReciGrab is for people aged 13 and over. We will update this notice when our practices change.
+        </p>
+
+        <h3>Contact</h3>
+        <p>{businessName} · Org.nr. {orgNumber}</p>
+        <p>{businessAddress}</p>
+        <p><a href={`mailto:${supportEmail}`}>{supportEmail}</a></p>
+        <p><a href="https://recigrab.bysaether.com/terms-of-service">Terms of Use</a></p>
+        <p><a href="https://recigrab.bysaether.com/manage-data">Manage Your Data</a></p>
       </main>
     </div>
   );
