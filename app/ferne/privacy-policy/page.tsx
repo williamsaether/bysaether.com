@@ -32,7 +32,8 @@ export default function PrivacyPolicy() {
         <h3>2. What Stays on Your Phone</h3>
         <p>
           Your places, notes, &quot;been&quot; marks, covers and thumbnails are stored only on your phone. We
-          can&apos;t see them. The exception is a place you put on a list shared with friends (see section 3). If you make a backup or export a list, it&apos;s a file you save or share yourself.
+          can&apos;t see them. The exception is a place you put on a list shared with friends (see section 3). If you
+          make a backup or export a list, it&apos;s a file you save or share yourself.
           Deleting Ferne deletes this data.
         </p>
 
@@ -65,7 +66,8 @@ export default function PrivacyPolicy() {
         <ul>
           <li>
             Making or joining a shared list needs Sign in with Apple. We store the ID Apple gives us for you, and the
-            name you choose to show. We don&apos;t ask for your email address.
+            name your friends see: your first name from Apple, or whatever you change it to. We don&apos;t ask for your
+            email address.
           </li>
           <li>
             On our server we store each shared list&apos;s name, who is on it, and for each place its name, town,
