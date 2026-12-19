@@ -37,7 +37,6 @@ function animate(root: HTMLElement) {
   const bio = root.querySelector<HTMLElement>("#about")!;
   const portrait = bio.querySelector("img")!;
   const words = bio.querySelectorAll<HTMLElement>("[data-words] span");
-  const signature = root.querySelector<HTMLElement>("[data-signature]")!;
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const phone = matchMedia("(max-width: 740px)");
   const events = new AbortController();
@@ -72,7 +71,6 @@ function animate(root: HTMLElement) {
     const work = projects.getBoundingClientRect();
     const next = second.getBoundingClientRect();
     const about = bio.getBoundingClientRect();
-    const logo = signature.parentElement!.getBoundingClientRect();
     const stack = !phone.matches && height >= 610 && first.offsetHeight <= height + 1;
     heroBottom = heroRect.bottom;
     meshTop = rect.top;
@@ -112,8 +110,6 @@ function animate(root: HTMLElement) {
         word.style.opacity = String(.61 + .39 * clamp((read * (words.length + 7) - i) / 7));
       });
     }
-    const rise = clamp((height - logo.top) / (logo.height + 22));
-    signature.style.transform = `translateY(${(1 - rise) * 75}%)`;
   }
 
   function render(now: number) {
@@ -213,6 +209,5 @@ function animate(root: HTMLElement) {
     layers.forEach(group => group.forEach(layer => layer.style.removeProperty("--enter")));
     portrait.style.removeProperty("--read");
     words.forEach(word => { word.style.opacity = ""; });
-    signature.style.transform = "";
   };
 }
