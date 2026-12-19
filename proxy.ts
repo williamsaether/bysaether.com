@@ -1,95 +1,49 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from "next/server";
 
 export const config = {
-  matcher: [
-    /*
-     * Match all paths except for:
-     * 1. /api routes
-     * 2. /_next (Next.js internals)
-     * 3. /_static (inside /public)
-     * 4. all root files inside /public (e.g. /favicon.ico)
-     */
-    "/((?!api/|_next/|_static/|_vercel|images/|[\\w-]+\\.\\w+).*)",
-  ],
+  matcher: ["/((?!api/|_next/|_static/|_vercel/|images/|icons/|\\.well-known/|[^/]+\\.[^/]+$).*)"],
+};
+
+const appPaths: Record<string, string[]> = {
+  codecore: ["/", "/privacy-policy", "/manage-data", "/terms-of-service"],
+  codegrab: ["/", "/privacy-policy"],
+  recigrab: ["/", "/privacy-policy", "/manage-data", "/oembed-demo", "/terms-of-service"],
+  oneset: ["/", "/privacy-policy", "/terms-of-service"],
+  ferne: ["/", "/privacy-policy", "/terms-of-service"],
 };
 
 export function proxy(req: NextRequest) {
-  const host = req.headers.get('host') || '';
-  const [subdomain] = host.split('.');
+  const url = new URL(req.url);
+  const host = (req.headers.get("host") || "").split(":")[0];
+  const subdomain = host.split(".")[0];
+  const paths = Object.hasOwn(appPaths, subdomain) ? appPaths[subdomain] : undefined;
+  const no = /^\/no(?:\/|$)/.test(url.pathname);
+  const prefix = no ? "/no" : "";
+  let path = url.pathname.slice(prefix.length) || "/";
 
-  const url = req.nextUrl.clone();
-
-  if (url.pathname === '/home') return redirectHome(url);
-
-  if (subdomain === 'contact') {
-    if (url.pathname === '/') {
-      url.pathname = '/contact';
-      return NextResponse.redirect(url);
+  function redirect(target: string, studio = false) {
+    if (studio) {
+      url.protocol = "https:";
+      url.host = "www.bysaether.com";
+      url.port = "";
     }
-
-    return redirectHome(url, false);
+    url.pathname = prefix + (target === "/" ? "" : target) || "/";
+    return NextResponse.redirect(url);
   }
 
-  if (subdomain === 'codecore') {
-    if (['/', '/privacy-policy', '/manage-data', '/terms-of-service'].includes(url.pathname)) {
-      url.pathname = `/codecore${url.pathname}`;
-      return NextResponse.rewrite(url);
+  // English URLs have no public prefix. Both languages share the same route tree.
+  if (!no && /^\/en(?:\/|$)/.test(path)) return redirect(path.slice(3) || "/");
+  if (path === "/home") return redirect("/", Boolean(paths) || subdomain === "contact");
+  if (subdomain === "contact") return redirect(path === "/" ? "/contact" : path, true);
+  if (paths) {
+    const base = "/" + subdomain;
+    if (path === base || path.startsWith(base + "/")) return redirect(path.slice(base.length) || "/");
+    if (paths.includes(path) || (subdomain === "ferne" && /^\/l\/[\w-]+$/.test(path))) {
+      path = base + (path === "/" ? "" : path);
+    } else {
+      return redirect(path, true);
     }
-
-    return redirectHome(url, false);
   }
-
-  if (subdomain === 'codegrab') {
-    if (url.pathname === '/privacy-policy') {
-      url.pathname = `/codegrab${url.pathname}`;
-      return NextResponse.rewrite(url);
-    }
-
-    return redirectHome(url, false);
-  }
-
-  if (subdomain === 'recigrab') {
-    if (['/', '/privacy-policy', '/manage-data', '/oembed-demo', '/terms-of-service'].includes(url.pathname)) {
-      url.pathname = `/recigrab${url.pathname}`;
-      return NextResponse.rewrite(url);
-    }
-
-    return redirectHome(url, false);
-  }
-
-  if (subdomain === 'oneset') {
-    if (['/', '/privacy-policy', '/terms-of-service'].includes(url.pathname)) {
-      url.pathname = `/oneset${url.pathname}`;
-      return NextResponse.rewrite(url);
-    }
-
-    return redirectHome(url, false);
-  }
-
-  if (subdomain === 'ferne') {
-    if (url.pathname === '/.well-known/apple-app-site-association') return NextResponse.next();
-
-    // /l/<token>: invites to shared lists.
-    if (['/', '/privacy-policy', '/terms-of-service'].includes(url.pathname) || /^\/l\/[\w-]+$/.test(url.pathname)) {
-      url.pathname = `/ferne${url.pathname}`;
-      return NextResponse.rewrite(url);
-    }
-
-    return redirectHome(url, false);
-  }
-
-  return NextResponse.next();
-}
-
-function redirectHome(url: NextRequest['nextUrl'], removePath = true) {
-  const targetUrl = url.clone();
-  targetUrl.host = 'bysaether.com';
-
-  if (removePath) {
-    targetUrl.pathname = '/';
-    return NextResponse.redirect(targetUrl);
-  }
-
-  return NextResponse.rewrite(targetUrl);
+  url.pathname = (no ? "/no" : "/en") + (path === "/" ? "" : path);
+  return url.pathname === req.nextUrl.pathname ? NextResponse.next() : NextResponse.rewrite(url);
 }

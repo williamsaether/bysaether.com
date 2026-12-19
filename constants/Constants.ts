@@ -1,3 +1,4 @@
+export const projectEmail = 'william@bysaether.com'
 export const supportEmail = 'support@bysaether.com'
 export const businessName = 'William Sæther Enk'
 export const orgNumber = '937089570'

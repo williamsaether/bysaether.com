@@ -1,0 +1,4 @@
+.missing { min-height: 70svh; padding: 10vw 6vw; color: white; background: #03070f url("/images/studio/horn.webp") right center / cover; }
+.missing h1 { max-width: 9em; font: 500 clamp(64px, 8vw, 160px)/.98 var(--font-studio); letter-spacing: -.06em; }
+.missing p { margin-top: 2em; font-size: 1.15em; line-height: 1.7; text-shadow: 0 1px 4px black; }
+.missing a { text-decoration: underline; text-underline-offset: .2em; }
