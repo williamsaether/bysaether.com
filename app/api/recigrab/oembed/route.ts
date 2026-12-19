@@ -40,15 +40,6 @@ function detectSupportedDomain(value: string): SupportedDomain | null {
   return null;
 }
 
-function normalizeMetaError(payload: unknown): string {
-  if (!payload || typeof payload !== "object" || !("error" in payload)) {
-    return "Meta oEmbed request failed.";
-  }
-
-  const metaError = payload.error as { message?: string };
-  return metaError?.message || "Meta oEmbed request failed.";
-}
-
 function isMetaOEmbedReadApprovalError(payload: unknown): boolean {
   if (!payload || typeof payload !== "object" || !("error" in payload)) return false;
   const metaError = payload.error as { code?: number; message?: string };
@@ -90,14 +81,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: "Missing Meta credentials. Set META_OEMBED_ACCESS_TOKEN or META_APP_ID + META_APP_SECRET.",
+        error: "Meta previews are unavailable.",
       },
       { status: 500 }
     );
   }
 
   const endpoints = ENDPOINTS_BY_DOMAIN[domain];
-  const errors: string[] = [];
   let approvalBlocked = false;
 
   for (const endpoint of endpoints) {
@@ -110,6 +100,7 @@ export async function GET(req: NextRequest) {
     try {
       const response = await fetch(metaUrl, {
         method: "GET",
+        signal: AbortSignal.timeout(5000),
         headers: { Accept: "application/json" },
         cache: "no-store",
       });
@@ -135,11 +126,9 @@ export async function GET(req: NextRequest) {
         });
       }
 
-      errors.push(normalizeMetaError(payload));
       if (isMetaOEmbedReadApprovalError(payload)) approvalBlocked = true;
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unknown error";
-      errors.push(message);
+    } catch {
+      // The next endpoint may still accept the post. Keep provider details private.
     }
   }
 
@@ -148,8 +137,7 @@ export async function GET(req: NextRequest) {
       {
         success: false,
         error:
-          "Meta app is not approved for Meta oEmbed Read yet. Submit/complete App Review for this feature, then retry.",
-        details: errors,
+          "Meta denied oEmbed access for this app.",
       },
       { status: 403 }
     );
@@ -159,7 +147,6 @@ export async function GET(req: NextRequest) {
     {
       success: false,
       error: "Meta oEmbed lookup failed.",
-      details: errors.length > 0 ? errors : ["No oEmbed endpoint accepted this URL."],
     },
     { status: 502 }
   );

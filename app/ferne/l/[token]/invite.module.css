@@ -1,87 +1,14 @@
-.page {
-  max-width: 36rem;
-  margin: 0 auto;
-  padding-bottom: 6rem;
-}
-
-.page h1 {
-  font-size: 2.2rem;
-  line-height: 1.15;
-  margin: .3rem 0;
-  overflow-wrap: anywhere;
-}
-
-.logo {
-  border-radius: 14px;
-  margin-bottom: 1.2rem;
-}
-
-.muted {
-  opacity: .7;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-top: 1.6rem;
-}
-
-.primary, .secondary {
-  flex: 1 1 13rem;
-  text-align: center;
-  font-weight: 600;
-  padding: .9rem 1.2rem;
-  border-radius: 12px;
-}
-
-.primary {
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.secondary {
-  background: var(--gray-alpha-100);
-  color: var(--foreground);
-}
-
-.primary:focus-visible, .secondary:focus-visible, .places a:focus-visible {
-  outline: 2px solid var(--foreground);
-  outline-offset: 3px;
-}
-
-.hint {
-  margin-top: .9rem;
-  font-size: .95rem;
-  opacity: .7;
-}
-
-.places {
-  list-style: none;
-  margin-top: 1.6rem;
-}
-
-.places li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  min-height: 3.6rem;
-  padding: .7rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.places li > div {
-  display: flex;
-  flex-direction: column;
-  gap: .15rem;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.places a {
-  flex-shrink: 0;
-  color: var(--foreground);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+.page { padding: var(--space) var(--edge); width: min(100%, calc(46rem + 2 * var(--edge))); margin: 0 auto; overflow-wrap: anywhere; }
+.page h1 { font-size: clamp(44px, 6vw, 106px); margin: .2em 0; }
+.logo { border-radius: 22%; margin-bottom: 1.5rem; }
+.muted, .hint { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.3rem; }
+.primary, .secondary { text-align: center; font-weight: 500; padding: .95rem 1.5rem; border-radius: 40px; }
+.primary { background: #0d3937; color: white; }
+.secondary { border: 1px solid #788b85; }
+.hint { margin-top: 1.4rem; font-size: .95rem; }
+.places { list-style: none; margin-top: 3rem; }
+.places li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2em 0; border-top: 1px solid #c3cdca; }
+.places li > div { display: grid; gap: .15rem; }
+.places strong { font: 500 clamp(23px, 2.5vw, 36px)/1.05 var(--font-studio); letter-spacing: -.03em; }
+.places a { flex-shrink: 0; color: #035c56; text-decoration: underline; text-underline-offset: 3px; }
