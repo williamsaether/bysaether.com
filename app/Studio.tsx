@@ -12,7 +12,7 @@ import Image from "next/image";
 import { FiArrowUpRight, FiPlus } from "react-icons/fi";
 import { projectEmail } from "@/constants/Constants";
 import { skando, work } from "@/data/work";
-import { Inquiry, Navigation, SkandoPreview } from "./StudioControls";
+import { Inquiry, Navigation, ScrollLogo, SkandoPreview } from "./StudioControls";
 import styles from "./page.module.css";
 
 export function studioMetadata(no: boolean): Metadata {
@@ -62,8 +62,11 @@ export default async function Studio({ norwegian: no }: { norwegian: boolean }) 
         <section className={styles.hero} data-peak={peak.image}>
           <Navigation norwegian={no} />
           <div className={styles.landscape} aria-hidden>
-            <Image src={`/images/studio/${peak.image}.webp`} alt="" width={2304} height={1440}
-              unoptimized loading="eager" fetchPriority="high" />
+            <div className={styles.vista}>
+              <Image src={`/images/studio/${peak.image}.webp`} alt="" width={2304} height={1440}
+                unoptimized loading="eager" fetchPriority="high" />
+              <span className={styles.aurora} style={{ maskImage: `url(/images/studio/${peak.image}-sky.png)` }} />
+            </div>
             <canvas />
           </div>
           <div className={styles.intro}>
@@ -168,6 +171,7 @@ export default async function Studio({ norwegian: no }: { norwegian: boolean }) 
         </section>
       </main>
       <Footer norwegian={no} terrain />
+      <ScrollLogo norwegian={no} home />
       <Pointer />
       <StudioMotion />
     </div>

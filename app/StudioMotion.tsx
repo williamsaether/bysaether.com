@@ -30,7 +30,7 @@ export default function StudioMotion() {
 function animate(root: HTMLElement) {
   const hero = root.querySelector<HTMLElement>("[data-peak]")!;
   const canvas = hero.querySelector("canvas")!;
-  const photo = canvas.previousElementSibling as HTMLImageElement;
+  const vista = canvas.previousElementSibling as HTMLElement;
   const projects = root.querySelector<HTMLElement>("[data-scenes]")!;
   const [first, second] = projects.querySelectorAll("article");
   const layers = [first, second].map(project => project.querySelectorAll<HTMLElement>("[data-depth]"));
@@ -83,8 +83,8 @@ function animate(root: HTMLElement) {
     if (heroBottom >= -height) {
       const inset = Math.min(1, progress * 2);
       hero.style.clipPath = inset ? `inset(0 ${inset * 3.5}% 0 round ${inset * 38}px)` : "";
-      photo.style.transform = `translateY(${progress * 30}%)`;
-      photo.style.opacity = String(1 - clamp(progress * 1.7) * (scene ? .95 : .48));
+      vista.style.transform = `translateY(${progress * 30}%)`;
+      vista.style.opacity = String(1 - clamp(progress * 1.7) * (scene ? .95 : .48));
       // Let the last particles show through the dark edge as it leaves the screen.
       const shade = .96 - .72 * progress * progress;
       canvas.parentElement!.style.setProperty("--base-shade", scene ? `rgb(3 7 15 / ${shade})` : "");
@@ -204,7 +204,7 @@ function animate(root: HTMLElement) {
     first.removeAttribute("data-stack");
     hero.style.clipPath = "";
     canvas.parentElement!.style.removeProperty("--base-shade");
-    photo.style.transform = photo.style.opacity = "";
+    vista.style.transform = vista.style.opacity = "";
     first.style.borderRadius = first.style.transform = "";
     layers.forEach(group => group.forEach(layer => layer.style.removeProperty("--enter")));
     portrait.style.removeProperty("--read");

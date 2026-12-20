@@ -21,7 +21,7 @@ export default function ProductLandingPage({ norwegian: no, id, headline, descri
   const icon = ["oneset", "ferne"].includes(id) ? "logo-1024.png" : "logo.svg";
   const desktop = id === "codegrab";
   return (
-    <main className={styles.product} data-product={id}>
+    <main className={styles.product} data-product={id} data-shared-sky>
       <section className={styles.hero}>
         <div className={styles.copy}>
           <div className={styles.brand}>

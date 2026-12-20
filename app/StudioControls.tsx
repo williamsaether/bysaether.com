@@ -3,13 +3,36 @@
 import { localPath } from "@/data/locale";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FiArrowUpRight, FiGlobe, FiMenu, FiX } from "react-icons/fi";
 import { skando } from "@/data/work";
 import styles from "./page.module.css";
 import { projectEmail, supportEmail } from "@/constants/Constants";
 
 type Language = { norwegian: boolean };
+
+export function ScrollLogo({ norwegian: no, home = false }: Language & { home?: boolean }) {
+  const link = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const logo = link.current!;
+    const header = logo.parentElement?.querySelector("header");
+    if (!header) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      logo.toggleAttribute("data-visible", !entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <a ref={link} className={styles.scrollLogo} href={home ? "#top" : localPath("/home", no)}
+      aria-label={home ? (no ? "Til toppen" : "Back to top") : (no ? "BySaether – forsiden" : "BySaether home")}>
+      <Image src="/images/bysaether-short.svg" width={21} height={19} alt="" />
+    </a>
+  );
+}
 
 export function Navigation({ norwegian: no, interior = false, path = "/" }: Language & { interior?: boolean; path?: string }) {
   const [open, setOpen] = useState(false);
