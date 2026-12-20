@@ -29,7 +29,7 @@ export default async function Project({params}: Props) {
   const item = work[index];
   const next = work[(index + 1) % work.length];
   return (
-    <main className={styles.page} data-project={id}>
+    <main className={styles.page} data-project={id} data-shared-sky>
       <header className={styles.hero}>
         <div>
           <Link href={localPath("/projects", no)}><FiArrowLeft aria-hidden /> {no ? "Alle prosjekter" : "All work"}</Link>

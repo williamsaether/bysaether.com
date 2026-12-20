@@ -3,8 +3,11 @@
 .page[data-project="ferne"] { --wash: #134244; --soft: #d0e4df; }
 .page[data-project="oneset"] { --wash: #1e4028; --soft: #d8e9d9; }
 .page[data-project="portfolio"] { --wash: #29214d; --soft: #e1dbf5; }
+.page {
+  --hero-background: radial-gradient(ellipse at 75% 70%, var(--wash), transparent 75%), color-mix(in srgb, var(--wash) 18%, var(--sky));
+}
 .hero, .story { padding: 6vw var(--edge) 8vw; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 6vw; }
-.hero { overflow: clip; background: radial-gradient(ellipse at 75% 75%, var(--wash), transparent 65%), var(--sky); color: white; }
+.hero { overflow: clip; background: var(--hero-background); color: white; }
 .page a { display: inline-flex; align-items: center; gap: .65em; width: fit-content; }
 .hero h1 { font-size: clamp(58px, 8vw, 160px); line-height: .95; margin: .52em 0 .26em; }
 .hero p, .story p { max-width: 30em; }

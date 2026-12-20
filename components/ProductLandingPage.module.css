@@ -3,13 +3,16 @@
 .product[data-product="ferne"] { --tone: #092422; --tint: #92efc8; }
 .product[data-product="oneset"] { --tone: #111c15; --tint: #79ee9e; }
 .product[data-product="codecore"] { --tone: #071e35; --tint: #67d2ff; }
+.product {
+  --hero-background: radial-gradient(ellipse at 75% 55%, color-mix(in srgb, var(--tint) 18%, transparent), transparent 48%), linear-gradient(color-mix(in srgb, var(--tone) 45%, var(--sky)), var(--tone) 60%);
+}
 .hero {
   display: grid;
   grid-template-columns: 48% 52%;
   align-items: center;
   padding: clamp(52px, 6vw, 104px) var(--edge) clamp(68px, 8vw, 148px);
   color: white;
-  background: radial-gradient(ellipse at 75% 55%, color-mix(in srgb, var(--tint) 18%, transparent), transparent 48%), linear-gradient(var(--sky), var(--tone) 52%);
+  background: var(--hero-background);
   overflow: clip;
 }
 .copy { position: relative; z-index: 1; }

@@ -47,6 +47,7 @@ void main() {
   gl_Position = vec4(point / size * vec2(2.,-2.) + vec2(-1.,1.),0.,1.);
   gl_PointSize = max(1., ratio * (.75 + a * 1.2 + energy * .75 + release * .9));
   vec3 tint = mix(vec3(.08,.38,1.), vec3(.67,.95,1.), a * a + .32 * energy);
+  tint = mix(tint, vec3(.16, 1., .6), smoothstep(.05, 1., energy));
   float glow = .58 + 1.35 * release + energy * (.9 + contour);
   colour = vec4(tint * light * glow * (.3 + b) * smoothstep(0., .52, entrance), 1.);
 }`;
