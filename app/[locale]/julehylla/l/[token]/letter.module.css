@@ -1,0 +1,112 @@
+.page {
+  --scene: min(100vw, 640px);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+  padding: calc(var(--scene) * 0.58) 18px 48px;
+  color: #fff9ec;
+  background: url("/images/julehylla/winter.png") center top / var(--scene) auto
+      no-repeat,
+    #102c39;
+}
+.title,
+.inside,
+.from {
+  font-family: ui-serif, "New York", Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.title {
+  font-size: clamp(28px, 7.5vw, 36px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.envelope {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 30px;
+}
+.envelope img {
+  width: min(310px, 76vw);
+  height: auto;
+  border-radius: 7px;
+  box-shadow: 0 12px 28px #06162066;
+}
+.envelope span,
+.button {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  padding: 10px 26px;
+  border-radius: 28px;
+  background: #ffdba2;
+  color: #182f36;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.envelope:focus-visible,
+.button:focus-visible {
+  outline: 3px solid #ffdba2;
+  outline-offset: 5px;
+  border-radius: 28px;
+}
+.card {
+  width: min(510px, 100%);
+  container-type: inline-size;
+  background: #fff9f5;
+  box-shadow: 0 12px 26px #051b2266;
+}
+.card img {
+  display:block;width:100%;aspect-ratio:1.974;object-fit:cover;object-position:50% 34%;
+}
+.card .title {
+  font: bold 7.8cqw/1.24 "Snell Roundhand","Brush Script MT",cursive;
+  color:#ad080c;padding:1cqw 3cqw 0;
+}
+.from {
+  color:#201915;font-size:3.4cqw;font-weight:600;line-height:1.3;padding:0 3cqw 1.4cqw;
+}
+.inside {font-size:19px;line-height:1.45;white-space:pre-wrap;max-width:min(100%,46ch);}
+.note {
+  max-width: 38ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #c6d6dd;
+}
+@media (min-width: 641px) {
+  .page {
+    background-image: linear-gradient(
+        to right,
+        #102c39,
+        transparent 20%,
+        transparent 80%,
+        #102c39
+      ),
+      url("/images/julehylla/winter.png");
+    background-size: 640px auto, 640px auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise 0.3s ease-out;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}

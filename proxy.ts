@@ -10,6 +10,7 @@ const appPaths: Record<string, string[]> = {
   recigrab: ["/", "/privacy-policy", "/manage-data", "/oembed-demo", "/terms-of-service"],
   oneset: ["/", "/privacy-policy", "/terms-of-service"],
   ferne: ["/", "/privacy-policy", "/terms-of-service"],
+  julehylla: [], // only the cards, until the app has a page of its own
 };
 
 export function proxy(req: NextRequest) {
@@ -38,7 +39,7 @@ export function proxy(req: NextRequest) {
   if (paths) {
     const base = "/" + subdomain;
     if (path === base || path.startsWith(base + "/")) return redirect(path.slice(base.length) || "/");
-    if (paths.includes(path) || (subdomain === "ferne" && /^\/l\/[\w-]+$/.test(path))) {
+    if (paths.includes(path) || ((subdomain === "ferne" || subdomain === "julehylla") && /^\/l\/[\w-]+$/.test(path))) {
       path = base + (path === "/" ? "" : path);
     } else {
       return redirect(path, true);
