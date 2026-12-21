@@ -1,15 +1,8 @@
 export const dynamic = "force-static";
 
-const links = (comment: string) => [{"/": "/l/*", comment}, {"/": "/no/l/*", comment: `${comment}, Norwegian`}];
-
-/** Tells iOS which links open in an app: Ferne's invites and Julehylla's cards. Apple wants it as JSON, without a redirect. */
+/** Tells iOS that invite links to Ferne's shared lists open in the app. Apple wants it as JSON, without a redirect. */
 export function GET() {
   return Response.json({
-    applinks: {
-      details: [
-        {appIDs: ["Q54422AH7W.com.bysaether.ferne"], components: links("Invites to shared lists")},
-        {appIDs: ["Q54422AH7W.com.bysaether.julehylla"], components: links("Christmas cards")},
-      ],
-    },
+    applinks: {details: [{appIDs: ["Q54422AH7W.com.bysaether.ferne"], components: [{"/": "/l/*", comment: "Invites to shared lists"}, {"/": "/no/l/*", comment: "Norwegian invites"}]}]},
   });
 }
