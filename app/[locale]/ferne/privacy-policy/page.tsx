@@ -97,7 +97,8 @@ function English() {
         </li>
         <li>
           We use the device ID to count imports for the daily limit, and to log each import (whether it was already
-          known, how many places were found). These logs don&apos;t contain the post itself.
+          known, how many places were found). These logs don&apos;t contain the post itself, and
+          we delete them after 90 days.
         </li>
         <li>Legal basis: legitimate interest, to keep the service affordable and free from abuse.</li>
       </ul>
@@ -257,7 +258,7 @@ function Norwegian() {
           Første gang Ferne kontakter serveren vår, oppretter appen en tilfeldig enhets-ID. Apple App Attest eller Google Play Integrity kontrollerer at forespørslene kommer fra den ekte appen.
         </li>
         <li>
-          Vi bruker enhets-ID-en til å telle importer mot dagsgrensen og logge om et innlegg var kjent fra før og hvor mange steder vi fant ved hver import. Loggene inneholder ikke selve innlegget.
+          Vi bruker enhets-ID-en til å telle importer mot dagsgrensen og logge om et innlegg var kjent fra før og hvor mange steder vi fant ved hver import. Loggene inneholder ikke selve innlegget, og vi sletter dem etter 90 dager.
         </li>
         <li>Behandlingsgrunnlaget er vår berettigede interesse i å holde kostnadene nede og hindre misbruk.</li>
       </ul>
