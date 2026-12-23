@@ -48,8 +48,8 @@ function English() {
           at <strong>api.bysaether.com</strong>, which uses an AI service to find the places in it.
         </li>
         <li>
-          If you type a hint, mark a place as wrong, or share a screen recording so Ferne can look closer, that is
-          sent too. Frames from a screen recording are deleted as soon as the answer comes back.
+          If a post contains several photos, Ferne can also send those photos to identify the places they show.
+          If you enter a hint or mark a place as incorrect, Ferne sends that information too.
         </li>
         <li>
           When you ask Ferne about a place in Add, or to fix a place you saved, what you type is sent the same way,
@@ -222,7 +222,7 @@ function Norwegian() {
           Når du importerer et innlegg, sender Ferne lenken, bildeteksten, tittelen, stedsmerket og forsidebildet til serveren vår på <strong>api.bysaether.com</strong>, som bruker en KI-tjeneste til å finne stedene i innlegget.
         </li>
         <li>
-          Hvis du skriver et hint, markerer et sted som feil eller deler et skjermopptak for at Ferne skal se nærmere på det, sendes også dette. Bildene fra skjermopptaket slettes så snart vi får svar.
+          Hvis innlegget inneholder flere bilder, kan Ferne også sende bildene for å finne stedene de viser. Skriver du et hint eller markerer et sted som feil, sender Ferne også disse opplysningene.
         </li>
         <li>
           Når du spør Ferne om et sted under «Legg til» eller ber om å få rettet et lagret sted, sendes det du skriver på samme måte, sammen med stedsnavnet og eventuelt det opprinnelige innlegget.

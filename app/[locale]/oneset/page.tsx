@@ -10,7 +10,7 @@ export const generateMetadata = localizedMetadata("/oneset",
 export default async function Product({params}: LocaleProps) {
   const no = (await params).locale === "no";
   return <ProductLandingPage id="oneset" norwegian={no}
-    headline={no ? "Ett sett i dag. Ett til i morgen." : "One set today. Then again tomorrow."}
+    headline={no ? "Ett sett i dag. Neste sett når det står på planen." : "One set today. The next on your schedule."}
     description={no ? "Velg en øvelse og når du vil trene. OneSet viser deg dagens plan, minner deg på økten og teller hvor mange dager du har holdt det gående." : "Pick an exercise and a schedule. OneSet shows what’s due, reminds you when to do it and keeps track of your streak."}
     chapters={no ? [
       ["Rutine", "Start med én øvelse.", "Velg armhevinger, kroppshevinger, situps, knebøy eller en egen aktivitet. Tren daglig, annenhver dag eller på faste ukedager.", onesetScreens.routine],
