@@ -20,7 +20,7 @@ export default async function Policy({params}: LocaleProps) {
 
 function English() {
   return (
-    <LegalDocument product="recigrab" type="privacy-policy" title="Privacy Policy" date="Updated 15 December 2026"
+    <LegalDocument product="recigrab" type="privacy-policy" title="Privacy Policy" date="Updated 23 December 2026"
       intro={<>
         <p>Your recipe library lives on your device. You can use ReciGrab without creating an account.</p>
       </>}>
@@ -32,7 +32,7 @@ function English() {
       </p>
       <p>
         Camera and photo access let you choose material to scan. Text recognition runs on the device, including
-        on supported multi-image posts. You can turn off camera, photo and notification permissions in system
+        on supported multi-image posts. A photo is only sent to AI if you choose it for that scan, as described below. You can turn off camera, photo and notification permissions in system
         settings. Manual entry remains available.
       </p>
       <h2>What leaves your device</h2>
@@ -45,7 +45,9 @@ function English() {
           relevant text to our service. This can include text read from images, your recipe, instructions,
           categories, language and unit preferences. In version 3, we ask for permission before sharing recipe content with OpenAI.
           Once allowed, incoming shares can be processed automatically. You can turn off future sharing
-          in Settings <FiChevronRight aria-hidden /> AI Conversion <FiChevronRight aria-hidden /> Share with OpenAI. A matching request
+          in Settings <FiChevronRight aria-hidden /> AI Conversion <FiChevronRight aria-hidden /> Share with OpenAI. If the phone
+          can&apos;t read a scan well, you can choose to send that photo through our service to OpenAI. This only happens
+          when you tap Read the photo with AI, and our service doesn&apos;t store the photo. A matching text request
           may reuse a cached result. Processing can happen before you save a draft. Avoid including personal
           or sensitive information.</li>
         <li><strong>Access and limits.</strong> We use device and app identifiers, security checks from Apple
@@ -110,7 +112,7 @@ function English() {
 
 function Norwegian() {
   return (
-    <LegalDocument norwegian product="recigrab" type="privacy-policy" title="Personvernerklæring" date="Oppdatert 15. desember 2026"
+    <LegalDocument norwegian product="recigrab" type="privacy-policy" title="Personvernerklæring" date="Oppdatert 23. desember 2026"
       intro={<>
         <p>Oppskriftene dine lagres på enheten din. Du kan bruke ReciGrab uten å opprette konto.</p>
       </>}>
@@ -119,12 +121,12 @@ function Norwegian() {
         {businessName} er behandlingsansvarlig for ReciGrab. Appen lagrer oppskrifter, utkast, delinger i kø, lenker, bilder, kategorier, innstillinger, tidtakere og fremdrift i matlagingen lokalt. Avhengig av enhetsinnstillingene kan disse dataene inngå i sikkerhetskopier. Vi har ingen kopi av oppskriftssamlingen din i skyen.
       </p>
       <p>
-        Tilgang til kamera og bilder lar deg velge hva du vil skanne. Tekstgjenkjenning skjer på enheten, også for støttede innlegg med flere bilder. Du kan slå av tilgang til kamera, bilder og varsler i systeminnstillingene. Du kan fortsatt skrive inn oppskrifter selv.
+        Tilgang til kamera og bilder lar deg velge hva du vil skanne. Tekstgjenkjenning skjer på enheten, også for støttede innlegg med flere bilder. Et bilde sendes bare til KI hvis du velger det for den skanningen, som beskrevet nedenfor. Du kan slå av tilgang til kamera, bilder og varsler i systeminnstillingene. Du kan fortsatt skrive inn oppskrifter selv.
       </p>
       <h2 id="what-leaves-your-device">Dette sendes fra enheten</h2>
       <ul>
         <li><strong>Lenker og forhåndsvisninger.</strong> Enheten din eller tjenesten vår på api.bysaether.com kan kontakte kilden og medievertene for å hente eller oppdatere et innlegg. De kan motta nettadressen du ber om og nettverksinformasjon som IP-adressen din. Tjenesten vår kan gjenbruke nettadressen, tittelen, bildeteksten, forfatternavnet og bildelenken når andre importerer samme innlegg. Bruk bare offentlige lenker.</li>
-        <li><strong>KI-funksjoner.</strong> For å gjøre tekst om til en oppskrift, rette den eller oversette den sender appen relevant tekst til tjenesten vår. Det kan være tekst fra bilder, oppskriften din, instruksjoner, kategorier og valg av språk og måleenheter. I versjon 3 ber vi om tillatelse før vi deler oppskriftsinnhold med OpenAI. Når du har gitt tillatelse, kan nye delinger behandles automatisk. Du kan slå av videre deling under Innstillinger <FiChevronRight aria-hidden /> KI-konvertering <FiChevronRight aria-hidden /> Del med OpenAI. Ved en tilsvarende forespørsel kan vi gjenbruke et mellomlagret resultat. Behandlingen kan skje før du lagrer et utkast. Unngå å ta med personlige eller sensitive opplysninger.</li>
+        <li><strong>KI-funksjoner.</strong> For å gjøre tekst om til en oppskrift, rette den eller oversette den sender appen relevant tekst til tjenesten vår. Det kan være tekst fra bilder, oppskriften din, instruksjoner, kategorier og valg av språk og måleenheter. I versjon 3 ber vi om tillatelse før vi deler oppskriftsinnhold med OpenAI. Når du har gitt tillatelse, kan nye delinger behandles automatisk. Du kan slå av videre deling under Innstillinger <FiChevronRight aria-hidden /> KI-konvertering <FiChevronRight aria-hidden /> Del med OpenAI. Hvis telefonen ikke klarer å lese en skanning godt nok, kan du velge å sende bildet via tjenesten vår til OpenAI. Det skjer bare når du trykker på Les bildet med KI, og tjenesten vår lagrer ikke bildet. Ved en tilsvarende tekstforespørsel kan vi gjenbruke et mellomlagret resultat. Behandlingen kan skje før du lagrer et utkast. Unngå å ta med personlige eller sensitive opplysninger.</li>
         <li><strong>Tilgang og grenser.</strong> Vi bruker enhets- og appidentifikatorer, sikkerhetskontroller fra Apple eller Google, IP-adresser, oppskrifts- og operasjonsidentifikatorer, hashverdier av inndata, tidspunkter, brukstellere og resultater av forespørsler for å bekrefte forespørsler, hindre misbruk og unngå å telle nye forsøk dobbelt.</li>
         <li><strong>Kjøp.</strong> Apple eller Google behandler betalinger. RevenueCat bruker en bruker-ID i appen, produkt- og transaksjonsopplysninger og kjøpsstatus for å bekrefte og gjenopprette Pro. Tjenesten vår sjekker statusen for å gi riktig tilgang. Vi mottar ikke kortnummeret ditt.</li>
         <li><strong>Drift og brukerstøtte.</strong> Sentry og Expo Insights hjelper oss å finne feil ved hjelp av app- og enhetsopplysninger, hendelser, logger og krasjinformasjon. Kontakter du oss, mottar vi det du sender, inkludert e-postadressen din hvis du sender e-post.</li>
