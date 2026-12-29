@@ -44,6 +44,7 @@ The canonical production domain is `www.bysaether.com`. Keep the permanent redir
 - `app/Studio.tsx` renders the homepage. `app/services/Services.tsx` supplies both service views. The terrain animation uses the assets in `public/images/studio` and has a reduced-motion fallback.
 - `data/work.ts` contains project copy for both languages. `data/screens.ts` references product images and `data/projects.js` contains the store links.
 - `data/policies.ts` lists documents. Update both language versions in the relevant page and keep section IDs aligned so shared links survive language changes.
+- `/fotobok` is printed as a QR code in photo books. Never remove it. Change its destination in `next.config.ts` when the book page moves.
 - `app/sitemap.ts` lists indexable routes. Private Ferne invitations and the ReciGrab review demo stay out of the sitemap. Keep private tokens out of logs, analytics and test fixtures.
 - The design review is in [docs/design-review.md](docs/design-review.md).
 
