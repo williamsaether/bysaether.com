@@ -95,9 +95,15 @@ for (const prefix of ["", "/no"]) {
   const demo = await request(prefix + "/recigrab/oembed-demo");
   assert.equal(demo.status, 200);
   assert(demo.body.includes("noindex"));
+  const book = await request(prefix + "/photobook");
+  assert.equal(book.status, 200);
+  assert(book.body.includes("noindex"));
   const redirect = await request(prefix + "/contact?topic=project", "ferne.bysaether.com");
   assert.equal(redirect.headers.location, site + prefix + "/contact?topic=project");
 }
+const printed = await request("/fotobok");
+assert.equal(printed.status, 307, "The QR code in printed books must keep working and stay temporary");
+assert.equal(new URL(printed.headers.location, site).pathname, "/no/photobook");
 const association = await request("/.well-known/apple-app-site-association", "ferne.bysaether.com");
 assert.equal(association.status, 200);
 assert(JSON.parse(association.body).applinks.details.length);

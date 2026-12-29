@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   // Preserve the request origin during internal locale rewrites, including loopback addresses.
   skipProxyUrlNormalize: true,
   poweredByHeader: false,
+  // Printed as a QR code in photo books. Never remove /fotobok: only change where it points, and keep it temporary.
+  async redirects() {
+    return [{ source: "/fotobok", destination: "/no/photobook", permanent: false }];
+  },
   async headers() {
     return [{
       source: "/:path*",
