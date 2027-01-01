@@ -44,7 +44,7 @@ The canonical production domain is `www.bysaether.com`. Keep the permanent redir
 - `app/Studio.tsx` renders the homepage. `app/services/Services.tsx` supplies both service views. The terrain animation uses the assets in `public/images/studio` and has a reduced-motion fallback.
 - `data/work.ts` contains project copy for both languages. `data/screens.ts` references product images and `data/projects.js` contains the store links.
 - `data/policies.ts` lists documents. Update both language versions in the relevant page and keep section IDs aligned so shared links survive language changes.
-- `/fotobok` is printed as a QR code in photo books. Never remove it. Change its destination in `next.config.ts` when the book page moves.
+- Printed product links live on `go.bysaether.com`. The old `/fotobok` test-book redirect is retired. The actual `/photobook` page and its Norwegian counterpart remain available.
 - `app/sitemap.ts` lists indexable routes. Private Ferne invitations and the ReciGrab review demo stay out of the sitemap. Keep private tokens out of logs, analytics and test fixtures.
 - The design review is in [docs/design-review.md](docs/design-review.md).
 
@@ -57,3 +57,9 @@ The Meta reviewer page at `/recigrab/oembed-demo` accepts a public Instagram, Fa
 ## License
 
 Copyright © BySaether. All rights reserved.
+
+## Printed product links
+
+Cloudflare serves a dedicated Worker on `go.bysaether.com`. Each printed path in `product-links/worker.mjs` has its own destination. Until other products have their own pages, all four point to the current photo book announcement. The first preferred language selects Norwegian or English. Queries are discarded. Keep the paths stable and change only the destination when a product moves.
+
+Run `node --test product-links/worker.test.mjs` and `wrangler deploy --config product-links/wrangler.jsonc --dry-run --no-autoconfig`. The Worker is independent of Vercel. For an authorized release repeat the Wrangler command without `--dry-run` and check both languages, the final page and an unknown path before printing.

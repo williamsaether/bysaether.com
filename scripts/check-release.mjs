@@ -101,9 +101,7 @@ for (const prefix of ["", "/no"]) {
   const redirect = await request(prefix + "/contact?topic=project", "ferne.bysaether.com");
   assert.equal(redirect.headers.location, site + prefix + "/contact?topic=project");
 }
-const printed = await request("/fotobok");
-assert.equal(printed.status, 307, "The QR code in printed books must keep working and stay temporary");
-assert.equal(new URL(printed.headers.location, site).pathname, "/no/photobook");
+assert.notEqual((await request("/fotobok")).status, 307, "Retired test-book redirect");
 const association = await request("/.well-known/apple-app-site-association", "ferne.bysaether.com");
 assert.equal(association.status, 200);
 assert(JSON.parse(association.body).applinks.details.length);
