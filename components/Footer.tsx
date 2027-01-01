@@ -9,7 +9,7 @@ export default function Footer({ norwegian: no = false, terrain = false }: { nor
     <footer className={styles.footer}>
       <div className={styles.identity}>
         {terrain && <Image src="/images/bysaether-short.svg" width={38} height={34} alt="BySaether" />}
-        <small>{businessName}<br />Org.nr. {orgNumber}</small>
+        <small>© 2027 {businessName}<br />Org.nr. {orgNumber}</small>
       </div>
       <div>
         <Link href={localPath("/projects", no)}>{no ? "Alle prosjekter" : "All work"}</Link>
